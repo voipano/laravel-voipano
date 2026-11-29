@@ -1,0 +1,33 @@
+name: Dependency Security Audit
+
+on:
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: '23 4 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: mbstring, dom, xml, curl
+          coverage: none
+          tools: composer:v2
+
+      - name: Resolve dependencies
+        run: composer update --with-all-dependencies --prefer-dist --no-interaction --no-progress --no-audit
+
+      - name: Audit dependencies
+        run: composer audit --format=plain
