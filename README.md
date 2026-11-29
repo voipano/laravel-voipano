@@ -41,6 +41,16 @@ php artisan vendor:publish --tag=voipano-config
 
 Optional environment variables: `VOIPANO_BASE_URL` (default `https://voipano.com/api/v1/webservice`), `VOIPANO_TIMEOUT` (default `30`) and `VOIPANO_CONNECT_TIMEOUT` (default `10`). Never commit the `.env` file.
 
+## Quick start
+
+After installation and setting `VOIPANO_API_TOKEN`, make your first read-only API request:
+
+```php
+use Voipano\Laravel\Facades\Voipano;
+
+$services = Voipano::services()->all();
+```
+
 ## Basic usage
 
 ```php
